@@ -1,0 +1,23 @@
+@startuml C4_Container
+!theme C4_blue
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+
+Person(usuario, "Usuario", "Administrador o Usuario Externo")
+
+Container_Boundary(sistema, "Sistema Lite Thinking") {
+    Container(frontend, "Frontend", "Vue 3 + Quasar SPA", "Interfaz de usuario", "$nodeColor")
+    Container(backend, "Backend", "Spring Boot 3 + Java 17", "API REST /api/v1", "$nodeColor")
+    ContainerDb(db, "Base de Datos", "PostgreSQL 15", "Datos del negocio", "$nodeColor")
+    Container(email, "Servicio Email", "SMTP / JavaMail", "Envio de correos", "$nodeColor")
+    Container(pdf, "Generador PDF", "OpenPDF", "Reportes de inventario", "$nodeColor")
+}
+
+Rel(usuario, frontend, "Navega / Interactua", "HTTP")
+Rel(frontend, backend, "Consume API", "REST JSON /api/v1")
+Rel(backend, db, "Lee / Escribe", "JDBC / PostgreSQL")
+Rel(backend, email, "Envia correos", "SMTP")
+Rel(backend, pdf, "Genera reportes", "PDF")
+
+@enduml

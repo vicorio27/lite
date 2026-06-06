@@ -1,0 +1,39 @@
+{
+  "name": "lite-frontend",
+  "version": "1.0.0",
+  "description": "Lite Thinking Frontend - Quasar Vue 3",
+  "productName": "Lite Thinking",
+  "author": "Lite Thinking",
+  "private": true,
+  "scripts": {
+    "lint": "eslint --ext .js,.vue ./",
+    "format": "prettier --write \"**/*.{js,vue,scss,html,json,md}\"",
+    "test": "echo \"No tests specified\" && exit 0",
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "build:pwa": "quasar build -m pwa"
+  },
+  "dependencies": {
+    "@quasar/extras": "^1.16.12",
+    "axios": "^1.7.4",
+    "pinia": "^2.2.0",
+    "quasar": "^2.16.6",
+    "vue": "^3.4.33",
+    "vue-router": "^4.4.0"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "2.0.0-beta.12",
+    "autoprefixer": "^10.4.19",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-vue": "^9.27.0",
+    "postcss": "^8.4.40",
+    "prettier": "^3.3.3",
+    "vite-plugin-checker": "^0.7.2"
+  },
+  "engines": {
+    "node": "^22 || ^20 || ^18",
+    "npm": ">= 6.13.4",
+    "yarn": ">= 1.21.1"
+  }
+}

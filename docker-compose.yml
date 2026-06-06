@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lite-postgres
+    environment:
+      POSTGRES_DB: lite_thinking_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/src/main/resources/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - ./backend/src/main/resources/data.sql:/docker-entrypoint-initdb.d/2-data.sql
+    networks:
+      - lite-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lite_thinking_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: lite-backend
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: lite_thinking_db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: changeme-l1t3-th1nk1ng-s3cr3t-k3y-2026
+      JWT_EXPIRATION: 3600000
+      MAIL_HOST: smtp.gmail.com
+      MAIL_PORT: 587
+      MAIL_USER: "alejandrolindartecastro@gmail.com"
+      MAIL_PASSWORD: "xpnq qozm kihw ituv"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - lite-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: lite-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - lite-network
+
+volumes:
+  postgres_data:
+
+networks:
+  lite-network:
+    driver: bridge

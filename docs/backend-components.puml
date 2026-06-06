@@ -1,0 +1,126 @@
+@startuml Backend_Components
+!theme plain
+
+skinparam backgroundColor #FEFEFE
+
+title Componentes del Backend - Arquitectura Hexagonal/Clean
+
+package "API REST" #E8F5E9 {
+    [AuthController] as auth
+    [EmpresaController] as empresac
+    [ProductoController] as productoc
+    [CategoriaController] as categoriac
+    [ClienteController] as clientec
+    [OrdenController] as ordenc
+    [UsuarioController] as usuarioc
+    [InventarioController] as inventarioc
+}
+
+package "Application Services" #FFF3E0 {
+    [EmpresaService] as empresas
+    [ProductoService] as productos
+    [CategoriaService] as categorias
+    [ClienteService] as clientes
+    [OrdenService] as ordens
+    [UsuarioService] as usuarios
+    [InventarioService] as inventarios
+    [AuthService] as auths
+    [PdfServiceApp] as pdfs
+    [EmailServiceApp] as emails
+}
+
+package "Domain (Core)" #E3F2FD {
+    [Empresa] as ed
+    [Producto] as pd
+    [Categoria] as cd
+    [Cliente] as cld
+    [Orden] as od
+    [Usuario] as ud
+    [Inventario] as id
+
+    [EmpresaRepositoryPort] as empresar
+    [ProductoRepositoryPort] as productor
+    [CategoriaRepositoryPort] as categoriar
+    [ClienteRepositoryPort] as clienter
+    [OrdenRepositoryPort] as ordenr
+    [UsuarioRepositoryPort] usuarior
+    [InventarioRepositoryPort] as inventarior
+
+    [PdfGeneratorPort] as pdfp
+    [EmailSenderPort] as emailp
+}
+
+package "Infrastructure" #F3E5F5 {
+    package "Persistence" {
+        [EmpresaRepositoryAdapter] as empresaa
+        [ProductoRepositoryAdapter] as productoa
+        [CategoriaRepositoryAdapter] as categoriaa
+        [ClienteRepositoryAdapter] as clientea
+        [OrdenRepositoryAdapter] as ordena
+        [UsuarioRepositoryAdapter] as usuarioa
+        [InventarioRepositoryAdapter] as inventarioa
+        [JPA Entities] as jpa
+    }
+
+    package "Security" {
+        [JwtProvider] as jwt
+        [SpringSecurityConfig] as secconf
+    }
+
+    package "Adapters" {
+        [OpenPdfAdapter] as openpdf
+        [JavaMailAdapter] as javamail
+    }
+}
+
+' Conexiones API -> Application
+auth --> auths
+empresac --> empresas
+productoc --> productos
+categoriac --> categorias
+clientec --> clientes
+ordenc --> ordens
+usuarioc --> usuarios
+inventarioc --> inventarios
+
+' Conexiones Application -> Domain
+auths --> ud
+auths --> usuarior
+empresas --> ed
+empresas --> empresar
+productos --> pd
+productos --> productor
+categorias --> cd
+categorias --> categoriar
+clientes --> cld
+clientes --> clienter
+ordens --> od
+ordens --> ordenr
+usuarios --> ud
+usuarios --> usuarior
+inventarios --> id
+inventarios --> inventarior
+pdfs --> pdfp
+emails --> emailp
+
+' Conexiones Infrastructure -> Domain
+empresaa ..> empresar : implementa
+productoa ..> productor : implementa
+categoriaa ..> categoriar : implementa
+clientea ..> clienter : implementa
+ordena ..> ordenr : implementa
+usuarioa ..> usuarior : implementa
+inventarioa ..> inventarior : implementa
+
+empresaa --> jpa
+productoa --> jpa
+categoriaa --> jpa
+clientea --> jpa
+ordena --> jpa
+usuarioa --> jpa
+inventarioa --> jpa
+
+openpdf ..> pdfp : implementa
+javamail ..> emailp : implementa
+
+@enduml

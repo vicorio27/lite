@@ -1,0 +1,52 @@
+@startuml Deployment
+!theme plain
+
+skinparam backgroundColor #FEFEFE
+
+title Diagrama de Despliegue - Docker Compose
+
+node "Host Docker" as host {
+    
+    package "Docker Network\nlite-network" as network {
+        
+        artifact "docker-compose.yml" as compose <<File>>
+        
+        component "nginx\n:80" as nginx {
+            [Frontend SPA\nVue 3 + Quasar\nNginx Alpine]
+        }
+        
+        component "lite-backend\n:8080" as backend {
+            [Spring Boot 3\nJava 17\nTomcat Embedded]
+        }
+        
+        database "postgres\n:5432" as postgres {
+            [PostgreSQL 15\nlite_thinking_db]
+        }
+    }
+}
+
+actor "Usuario / Admin" as user
+
+user --> nginx : HTTP :80
+nginx --> backend : Proxy API /api/v1
+backend --> postgres : JDBC :5432
+
+note right of backend
+  <b>Imagen Docker:</b> eclipse-temurin:17-jdk-alpine
+  <b>Build:</b> Multi-stage (Maven + JRE)
+  <b>Env:</b> DB_HOST, DB_PORT, JWT_SECRET, etc.
+end note
+
+note right of nginx
+  <b>Imagen Docker:</b> nginx:alpine
+  <b>Build:</b> Multi-stage (Node 18 + Nginx)
+  <b>Assets:</b> /usr/share/nginx/html
+end note
+
+note right of postgres
+  <b>Imagen Docker:</b> postgres:15-alpine
+  <b>Volumen:</b> postgres_data
+  <b>Init:</b> schema.sql + data.sql
+end note
+
+@enduml

@@ -1,0 +1,134 @@
+@startuml Clean_Architecture_Layers
+!theme plain
+
+skinparam backgroundColor #FEFEFE
+
+title Clean Architecture - Capas y Dependencias
+
+rectangle "Externo" as externo #LightBlue
+
+package "Entrypoint / Presentation" as entrypoint #E8F5E9 {
+    [AuthController]
+    [EmpresaController]
+    [ProductoController]
+    [CategoriaController]
+    [ClienteController]
+    [OrdenController]
+    [UsuarioController]
+    [InventarioController]
+    [GlobalExceptionHandler]
+}
+
+package "Application" as application #FFF3E0 {
+    package "Use Cases" as usecases {
+        [Crear*UseCase]
+        [Listar*UseCase]
+        [Obtener*UseCase]
+        [Eliminar*UseCase]
+        [LoginUseCase]
+        [GenerarPdfInventarioUseCase]
+        [EnviarPdfInventarioUseCase]
+    }
+    package "DTOs & Mappers" as dtos {
+        [RequestDto]
+        [ResponseDto]
+        [Mapper]
+    }
+    package "Validators" as validators {
+        [EmpresaValidator]
+        [ProductoValidator]
+    }
+}
+
+package "Domain" as domain #E3F2FD {
+    package "Model" as models {
+        [Empresa]
+        [Producto]
+        [Categoria]
+        [Cliente]
+        [Orden]
+        [OrdenDetalle]
+        [Usuario]
+        [Rol]
+        [Inventario]
+    }
+    package "Value Objects" as vos {
+        [Nit]
+        [CodigoProducto]
+        [Precio]
+        [Stock]
+        [Email]
+    }
+    package "Repository Interfaces" as repoifs {
+        [EmpresaRepository]
+        [ProductoRepository]
+        [CategoriaRepository]
+        [ClienteRepository]
+        [OrdenRepository]
+        [UsuarioRepository]
+        [RolRepository]
+        [InventarioRepository]
+    }
+    package "Domain Services" as domainservices {
+        [InventarioDomainService]
+        [EmailService (interface)]
+        [PdfService (interface)]
+    }
+    package "Enums" as enums {
+        [RolNombre]
+    }
+}
+
+package "Infrastructure" as infrastructure #F3E5F5 {
+    package "Persistence" as persistence {
+        [JPA Entities]
+        [JPA Repositories]
+        [Repository Adapters]
+    }
+    package "Security" as security {
+        [SecurityConfig]
+        [JwtTokenProvider]
+        [JwtAuthenticationFilter]
+        [CustomUserDetailsService]
+    }
+    package "Email" as emailinfra {
+        [EmailServiceImpl]
+    }
+    package "PDF" as pdfinfra {
+        [PdfServiceImpl]
+    }
+    package "Config" as config {
+        [OpenApiConfig]
+    }
+}
+
+' Dependencias entre capas
+entrypoint --> usecases : usa
+usecases --> models : manipula
+usecases --> vos : usa
+usecases --> repoifs : depende
+usecases --> domainservices : depende
+usecases --> dtos : usa
+usecases --> validators : usa
+
+validators --> models : valida
+validators --> vos : valida
+
+repoifs ..> models : retorna
+
+persistence --> repoifs : implementa
+security --> domainservices : implementa
+emailinfra --> domainservices : implementa
+pdfinfra --> domainservices : implementa
+
+externo --> entrypoint : HTTP Request
+
+' Regla de dependencia: solo hacia adentro
+note right of domain
+  <b>Regla de Dependencia</b>
+  Las capas externas dependen
+  de las capas internas.
+  Domain NO depende de nada externo.
+end note
+
+@enduml

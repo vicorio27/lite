@@ -1,0 +1,95 @@
+@startuml ER_Diagram
+!theme plain
+
+skinparam backgroundColor #FEFEFE
+
+title Modelo Entidad-Relacion - Lite Thinking
+
+entity "roles" as roles {
+    * id : bigint <<PK>>
+    --
+    * nombre : varchar
+}
+
+entity "usuarios" as usuarios {
+    * id : bigint <<PK>>
+    --
+    * correo : varchar
+    * password : varchar
+    * rol_id : bigint <<FK>>
+}
+
+entity "empresas" as empresas {
+    * nit : varchar <<PK>>
+    --
+    * nombre : varchar
+    direccion : varchar
+    telefono : varchar
+}
+
+entity "productos" as productos {
+    * codigo : varchar <<PK>>
+    --
+    * nombre : varchar
+    caracteristicas : text
+    * precio_cop : numeric
+    precio_usd : numeric
+    precio_eur : numeric
+    * nit_empresa : varchar <<FK>>
+}
+
+entity "categorias" as categorias {
+    * id : bigint <<PK>>
+    --
+    * nombre : varchar
+}
+
+entity "producto_categoria" as producto_categoria {
+    * producto_codigo : varchar <<PK, FK>>
+    * categoria_id : bigint <<PK, FK>>
+}
+
+entity "clientes" as clientes {
+    * id : bigint <<PK>>
+    --
+    * nombre : varchar
+    email : varchar
+}
+
+entity "ordenes" as ordenes {
+    * id : bigint <<PK>>
+    --
+    * cliente_id : bigint <<FK>>
+    * fecha : timestamp
+    * total : numeric
+}
+
+entity "orden_detalle" as orden_detalle {
+    * id : bigint <<PK>>
+    --
+    * orden_id : bigint <<FK>>
+    * producto_codigo : varchar <<FK>>
+    * cantidad : int
+    * precio_unitario : numeric
+}
+
+entity "inventario" as inventario {
+    * id : bigint <<PK>>
+    --
+    * nit_empresa : varchar <<FK>>
+    * producto_codigo : varchar <<FK>>
+    * stock : int
+}
+
+' Relaciones
+roles ||--o{ usuarios
+empresas ||--o{ productos
+empresas ||--o{ inventario
+productos ||--o{ producto_categoria
+productos ||--o{ inventario
+productos ||--o{ orden_detalle
+categorias ||--o{ producto_categoria
+clientes ||--o{ ordenes
+ordenes ||--o{ orden_detalle
+
+@enduml

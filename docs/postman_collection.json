@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Lite Thinking API",
+    "description": "Colección Postman para Lite Thinking API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "{{base_url}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"correo\":\"admin@litethinking.com\",\"password\":\"Admin123*\"}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Empresas",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/empresas" } },
+        { "name": "Crear", "request": { "method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/empresas", "body": { "mode": "raw", "raw": "{\"nit\":\"900123456\",\"nombre\":\"Empresa Demo\",\"direccion\":\"Calle 123\",\"telefono\":\"3001234567\"}" } } },
+        { "name": "Actualizar", "request": { "method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/empresas/900123456", "body": { "mode": "raw", "raw": "{\"nit\":\"900123456\",\"nombre\":\"Empresa Demo Updated\",\"direccion\":\"Calle 456\",\"telefono\":\"3007654321\"}" } } },
+        { "name": "Eliminar", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/empresas/900123456" } }
+      ]
+    },
+    {
+      "name": "Productos",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/productos" } },
+        { "name": "Crear", "request": { "method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/productos", "body": { "mode": "raw", "raw": "{\"codigo\":\"PROD001\",\"nombre\":\"Producto Demo\",\"caracteristicas\":\"Características\",\"precioCop\":100000,\"precioUsd\":25,\"precioEur\":23,\"nitEmpresa\":\"900123456\"}" } } },
+        { "name": "Actualizar", "request": { "method": "PUT", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/productos/PROD001", "body": { "mode": "raw", "raw": "{\"codigo\":\"PROD001\",\"nombre\":\"Producto Updated\",\"caracteristicas\":\"Updated\",\"precioCop\":120000,\"precioUsd\":30,\"precioEur\":28,\"nitEmpresa\":\"900123456\"}" } } },
+        { "name": "Eliminar", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/productos/PROD001" } }
+      ]
+    },
+    {
+      "name": "Inventario",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/inventario" } },
+        { "name": "Crear", "request": { "method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/inventario", "body": { "mode": "raw", "raw": "{\"nitEmpresa\":\"900123456\",\"productoCodigo\":\"PROD001\",\"stock\":100}" } } },
+        { "name": "PDF", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/inventario/pdf" } },
+        { "name": "Email", "request": { "method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/inventario/email", "body": { "mode": "raw", "raw": "{\"destinatario\":\"test@example.com\",\"asunto\":\"Reporte\",\"mensaje\":\"Adjunto\"}" } } }
+      ]
+    },
+    {
+      "name": "Categorías",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/categorias" } },
+        { "name": "Crear", "request": { "method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/categorias", "body": { "mode": "raw", "raw": "{\"nombre\":\"Electrónica\"}" } } }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/clientes" } },
+        { "name": "Crear", "request": { "method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/clientes", "body": { "mode": "raw", "raw": "{\"nombre\":\"Juan Pérez\",\"email\":\"juan@example.com\"}" } } }
+      ]
+    },
+    {
+      "name": "Órdenes",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/ordenes" } },
+        { "name": "Crear", "request": { "method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/ordenes", "body": { "mode": "raw", "raw": "{\"clienteId\":1,\"detalles\":[{\"productoCodigo\":\"PROD001\",\"cantidad\":2,\"precioUnitario\":100000}]}" } } }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        { "name": "Listar", "request": { "method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/usuarios" } },
+        { "name": "Crear", "request": { "method": "POST", "header": [{"key": "Authorization", "value": "Bearer {{token}}"},{"key": "Content-Type", "value": "application/json"}], "url": "{{base_url}}/api/v1/usuarios", "body": { "mode": "raw", "raw": "{\"correo\":\"nuevo@litethinking.com\",\"password\":\"Nuevo123*\",\"rolId\":1}" } } },
+        { "name": "Eliminar", "request": { "method": "DELETE", "header": [{"key": "Authorization", "value": "Bearer {{token}}"}], "url": "{{base_url}}/api/v1/usuarios/3" } }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ]
+}

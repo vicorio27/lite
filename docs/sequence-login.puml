@@ -1,0 +1,40 @@
+@startuml Sequence_Login
+!theme plain
+
+skinparam backgroundColor #FEFEFE
+
+title Diagrama de Secuencia - Autenticacion (Login)
+
+actor "Usuario" as usuario
+participant "Frontend\nVue + Quasar" as frontend
+participant "AuthController\n(Entrypoint)" as controller
+participant "LoginUseCase\n(Application)" as usecase
+participant "UsuarioRepository\n(Domain Interface)" as repo
+participant "UsuarioRepositoryAdapter\n(Infrastructure)" as adapter
+participant "PasswordEncoder\n(Spring Security)" as encoder
+participant "JwtTokenProvider\n(Infrastructure)" as jwt
+participant "Base de Datos\nPostgreSQL" as db
+
+usuario -> frontend : Ingresa correo + password
+frontend -> controller : POST /api/v1/auth/login\n{correo, password}
+
+controller -> usecase : execute(LoginRequestDto)
+
+usecase -> repo : findByCorreo(correo)
+repo -> adapter : findByCorreo(correo)
+adapter -> db : SELECT ...
+db --> adapter : UsuarioEntity
+adapter --> repo : Usuario (domain)
+repo --> usecase : Usuario
+
+usecase -> encoder : matches(rawPassword, encodedPassword)
+encoder --> usecase : true
+
+usecase -> jwt : generateToken(usuario)
+jwt --> usecase : JWT String
+
+usecase --> controller : AuthResponseDto\n{token, tipo, correo, rol}
+controller --> frontend : 200 OK + Body
+frontend --> usuario : Dashboard
+
+@enduml
