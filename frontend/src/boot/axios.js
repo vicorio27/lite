@@ -1,7 +1,11 @@
 import { boot } from 'quasar/wrappers';
 import axios from 'axios';
 
-const baseURL = import.meta.env.VITE_API_URL || '/api/v1';
+const isServer = typeof window === 'undefined';
+
+const baseURL = import.meta.env.VITE_API_URL ||
+  (isServer ? process.env.API_URL : undefined) ||
+  '/api/v1';
 
 const api = axios.create({
   baseURL,
@@ -11,9 +15,11 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  if (!isServer) {
+    const token = localStorage.getItem('token');
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
   }
   return config;
 });
@@ -22,9 +28,11 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && (error.response.status === 401 || error.response.status === 403)) {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      window.location.href = '#/login';
+      if (!isServer) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '#/login';
+      }
     }
     return Promise.reject(error);
   }

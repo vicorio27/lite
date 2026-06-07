@@ -2,13 +2,9 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 COPY frontend/package.json .
 COPY frontend/package-lock.json .
-COPY frontend/quasar.config.js .
-COPY frontend/index.html .
-RUN npm ci
-COPY frontend/src ./src
-COPY frontend/public ./public
-RUN npm run build && \
-    sed -i 's|<link rel="stylesheet"[^>]*href="\([^"]*\)"[^>]*>|<link rel="stylesheet" href="\1" media="print" onload="this.media='\''all'\''"><noscript><link rel="stylesheet" href="\1"></noscript>|g' /app/dist/spa/index.html
+RUN npm install
+COPY frontend/ .
+RUN npm run build
 
 FROM nginx:alpine
 COPY --from=builder /app/dist/spa /usr/share/nginx/html
