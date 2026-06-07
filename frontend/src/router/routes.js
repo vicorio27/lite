@@ -1,3 +1,9 @@
+import MainLayout from 'layouts/MainLayout.vue';
+import DashboardPage from 'pages/DashboardPage.vue';
+import { empresaService } from 'services/empresaService';
+import { productoService } from 'services/productoService';
+import { inventarioService } from 'services/inventarioService';
+
 const routes = [
   {
     path: '/login',
@@ -6,9 +12,29 @@ const routes = [
   },
   {
     path: '/',
-    component: () => import('layouts/MainLayout.vue'),
+    component: MainLayout,
     children: [
-      { path: '', component: () => import('pages/DashboardPage.vue'), meta: { title: 'Dashboard' } },
+      {
+        path: '',
+        component: DashboardPage,
+        meta: { title: 'Dashboard' },
+        beforeEnter: async (to) => {
+          try {
+            const [empRes, prodRes, invRes] = await Promise.all([
+              empresaService.getAll(),
+              productoService.getAll(),
+              inventarioService.getAll(),
+            ]);
+            to.meta.preloaded = {
+              empresas: empRes.data,
+              productos: prodRes.data,
+              inventario: invRes.data,
+            };
+          } catch {
+            to.meta.preloaded = { empresas: [], productos: [], inventario: [] };
+          }
+        },
+      },
       { path: 'empresas', component: () => import('pages/EmpresaPage.vue'), meta: { title: 'Empresas' } },
       { path: 'productos', component: () => import('pages/ProductoPage.vue'), meta: { title: 'Productos' } },
       { path: 'inventario', component: () => import('pages/InventarioPage.vue'), meta: { title: 'Inventario' } },

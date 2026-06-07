@@ -48,22 +48,34 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
 import { useQuasar } from 'quasar';
 import { empresaService } from 'services/empresaService';
 import { productoService } from 'services/productoService';
 import { inventarioService } from 'services/inventarioService';
 
 const $q = useQuasar();
+const route = useRoute();
 const kpis = ref([
-  { label: 'Empresas', value: 0, color: 'bg-blue-7' },
-  { label: 'Productos', value: 0, color: 'bg-teal-7' },
-  { label: 'Inventario', value: 0, color: 'bg-orange-7' },
-  { label: 'Categorías', value: 0, color: 'bg-purple-7' },
+  { label: 'Empresas', value: 0, color: 'bg-blue-9' },
+  { label: 'Productos', value: 0, color: 'bg-teal-9' },
+  { label: 'Inventario', value: 0, color: 'bg-deep-orange-9' },
+  { label: 'Categorías', value: 0, color: 'bg-purple-9' },
 ]);
 const empresas = ref([]);
 const productos = ref([]);
 
+const preloaded = route.meta.preloaded;
+if (preloaded) {
+  empresas.value = preloaded.empresas;
+  productos.value = preloaded.productos;
+  kpis.value[0].value = preloaded.empresas.length;
+  kpis.value[1].value = preloaded.productos.length;
+  kpis.value[2].value = preloaded.inventario.length;
+}
+
 onMounted(async () => {
+  if (preloaded) return;
   try {
     const [empRes, prodRes, invRes] = await Promise.all([
       empresaService.getAll(),

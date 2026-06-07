@@ -2,18 +2,17 @@
   <q-layout view="hHh LpR fFf">
     <q-header elevated class="bg-primary text-white">
       <q-toolbar>
-        <q-btn dense flat round icon="menu" @click="toggleLeftDrawer" />
+        <q-btn dense flat round label="☰" @click="toggleLeftDrawer" aria-label="Abrir menú de navegación" />
         <q-toolbar-title>
-          <q-avatar icon="business" color="white" text-color="primary" class="q-mr-sm" />
           Lite Thinking
         </q-toolbar-title>
         <q-space />
         <div class="q-mr-md">
-          <q-chip v-if="authStore.user" color="secondary" text-color="white" icon="person">
+          <q-chip v-if="authStore.user" color="primary" text-color="white">
             {{ authStore.user.correo }}
           </q-chip>
         </div>
-        <q-btn flat round icon="logout" @click="logout" title="Cerrar sesión">
+        <q-btn flat round label="Salir" @click="logout" title="Cerrar sesión" aria-label="Cerrar sesión">
           <q-tooltip>Cerrar sesión</q-tooltip>
         </q-btn>
       </q-toolbar>
@@ -23,9 +22,6 @@
       <q-list>
         <q-item-label header class="text-primary text-bold">Menú</q-item-label>
         <q-item v-for="item in menuItems" :key="item.to" clickable v-ripple :to="item.to" exact active-class="bg-primary text-white">
-          <q-item-section avatar>
-            <q-icon :name="item.icon" />
-          </q-item-section>
           <q-item-section>{{ item.label }}</q-item-section>
         </q-item>
       </q-list>

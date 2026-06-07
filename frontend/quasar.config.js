@@ -5,7 +5,7 @@ export default configure((/* ctx */) => {
   return {
     boot: ['pinia', 'axios'],
     css: ['app.scss'],
-    extras: ['roboto-font', 'material-icons'],
+    extras: ['material-icons'],
     build: {
       target: {
         browser: ['es2022', 'firefox115', 'chrome115', 'safari14'],
@@ -18,6 +18,16 @@ export default configure((/* ctx */) => {
           services: path.resolve('./src/services'),
           stores: path.resolve('./src/stores'),
         };
+        viteConf.plugins = viteConf.plugins || [];
+        viteConf.plugins.push({
+          name: 'non-blocking-css',
+          transformIndexHtml(html) {
+            return html.replace(
+              /<link rel="stylesheet" href="([^"]+)"[^>]*>/g,
+              (match, href) => `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${href}"></noscript>`
+            );
+          },
+        });
       },
     },
     devServer: {

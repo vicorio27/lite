@@ -7,7 +7,8 @@ COPY frontend/index.html .
 RUN npm ci
 COPY frontend/src ./src
 COPY frontend/public ./public
-RUN npm run build
+RUN npm run build && \
+    sed -i 's|<link rel="stylesheet"[^>]*href="\([^"]*\)"[^>]*>|<link rel="stylesheet" href="\1" media="print" onload="this.media='\''all'\''"><noscript><link rel="stylesheet" href="\1"></noscript>|g' /app/dist/spa/index.html
 
 FROM nginx:alpine
 COPY --from=builder /app/dist/spa /usr/share/nginx/html
