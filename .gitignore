@@ -123,15 +123,6 @@ postgres_data/
 *.jks
 *.keystore
 
-# ============================================================
-# Documentation artifacts
-# ============================================================
-
-# Archivos generados de PlantUML (si se renderizan localmente)
-*.png
-*.svg
-*.pdf
-!docs/*.puml
 
 # ============================================================
 # Temporary / Backup
